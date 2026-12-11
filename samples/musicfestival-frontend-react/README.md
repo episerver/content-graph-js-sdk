@@ -25,7 +25,7 @@ This project uses:
 
 1. Follow the README file to setup the Music Festival backend site and run the site on port 8082.  
 2. Config the Content Graph key:   
-    * ./.env
+    * Copy `.env.example` to `.env` and fill in your Content Graph key
 
 3. In the backend site, configure the React site as another host on port 3000 if you have not done so.
         ```

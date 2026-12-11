@@ -6,3 +6,8 @@
 **/*.development.json
 **/packages
 *.lock
+
+# Environment files that may contain credentials
+.env
+.env.local
+.env*.local
