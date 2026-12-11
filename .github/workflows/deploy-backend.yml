@@ -7,32 +7,20 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    
+
     steps:
     - name: Checkout code
-      uses: actions/checkout@v3
-
-    - name: Build the Docker image
-      working-directory: samples/musicfestival-backend-dotnet
-      run: docker build . --file Dockerfile --tag musicfestival:latest
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
     - name: Login to ACR
-      id: ecr
-      uses: elgohr/acr-login-action@master
+      uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
       with:
-        service_principal: ${{ secrets.TF_VAR_client_id }}
-        service_principal_password: ${{ secrets.TF_VAR_client_secret }}
-        tenant: ${{ secrets.TF_VAR_tenant_id }}
         registry: musicfestivalacr.azurecr.io
-        repository: musicfestival
+        username: ${{ secrets.TF_VAR_client_id }}
+        password: ${{ secrets.TF_VAR_client_secret }}
 
-    - name: Publish to Registry
-      uses: elgohr/Publish-Docker-Github-Action@v5
-      with:
-        name: musicfestival
-        username: ${{ steps.ecr.outputs.username }}
-        password: ${{ steps.ecr.outputs.password }}
-        registry: musicfestivalacr.azurecr.io
-        workdir: samples/musicfestival-backend-dotnet
-        buildoptions: "--compress --force-rm"
-        tags: "latest"
+    - name: Build and push Docker image
+      working-directory: samples/musicfestival-backend-dotnet
+      run: |
+        docker build . --file Dockerfile --tag musicfestivalacr.azurecr.io/musicfestival:latest
+        docker push musicfestivalacr.azurecr.io/musicfestival:latest
