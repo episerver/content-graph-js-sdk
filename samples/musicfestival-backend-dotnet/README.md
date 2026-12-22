@@ -39,7 +39,7 @@ This project uses:
 
 The frontend's `content-definitions:*` scripts need an OIDC machine client with access to the Content Definitions API. `Startup.cs` registers one only when both `CMS_CLI_CLIENT_ID` and `CMS_CLI_CLIENT_SECRET` are configured; otherwise no such client exists.
 
-Older versions of this sample registered a `cli` client with the secret `cli`. If your database was created with one of those versions, run `setup.cmd` / `setup.sh` again to reset it, or delete the `cli` client in the CMS UI (OpenID Connect settings).
+Older versions of this sample registered a `cli` client with the secret `cli`. If your database was created with one of those versions, delete the `cli` client in the CMS UI (OpenID Connect settings). Running `setup.sh` only resets blobs and does not remove this client.
 
 Set them as environment variables before starting the site (pick your own client ID and a strong secret). Use the same values as `CMS_CLI_CLIENT_ID` / `CMS_CLI_CLIENT_SECRET` for the frontend scripts (see the frontend README).
 
