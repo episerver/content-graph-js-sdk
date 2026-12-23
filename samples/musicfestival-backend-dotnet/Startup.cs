@@ -95,7 +95,7 @@ public class Startup
                 // Only registered when both values are configured (e.g. env vars) - never hard-code them.
                 var cliClientId = _configuration["CMS_CLI_CLIENT_ID"];
                 var cliClientSecret = _configuration["CMS_CLI_CLIENT_SECRET"];
-                if (!string.IsNullOrEmpty(cliClientId) && !string.IsNullOrEmpty(cliClientSecret))
+                if (!string.IsNullOrWhiteSpace(cliClientId) && !string.IsNullOrWhiteSpace(cliClientSecret))
                 {
                     options.Applications.Add(new OpenIDConnectApplication
                     {

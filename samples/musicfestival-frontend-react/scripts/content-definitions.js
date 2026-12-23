@@ -18,7 +18,7 @@ if (!clientId?.trim() || !clientSecret?.trim()) {
 const cli = require.resolve('@episerver/content-definitions/bin/cli.mjs');
 const result = spawnSync(
   process.execPath,
-  [cli, ...process.argv.slice(2), '--client-id', clientId, '--client-secret', clientSecret],
+  [cli, ...process.argv.slice(2), `--client-id=${clientId}`, `--client-secret=${clientSecret}`],
   { stdio: 'inherit' }
 );
 

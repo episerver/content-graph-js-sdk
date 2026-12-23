@@ -81,8 +81,6 @@ The commands read the OIDC client credentials from the `CMS_CLI_CLIENT_ID` and `
 
 To use more options of the SDK, please click [here](https://www.npmjs.com/package/@episerver/content-definitions).  
 
->*Note: When running the commands, please update the folder permission if you face with Permission denied issue on folder `[RootPath]/samples/musicfestival-frontend-react/node_modules/.bin/content-definitions`*  
-
 After updating contentTypes, we need to  
 1. Wait until the contentTypes would be synced into Content Graph (By checking schema at the [address](http://localhost:8082/EPiServer/ContentGraph/GraphiQL)).  
 2. Update graphql queries (at `graphql/` folder) matching with the changes we made to content types, as neccessary.  
