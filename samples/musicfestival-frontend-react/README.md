@@ -75,9 +75,11 @@ Use two convenient commands (in `package.json`) to work with the SDK.
 * Pulling manifest: `npm run content-definitions:pull`
 * Push manifest: `npm run content-definitions:push`
 
-To use more options of the SDK, please click [here](https://www.npmjs.com/package/@episerver/content-definitions).  
+The commands read the OIDC client credentials from the `CMS_CLI_CLIENT_ID` and `CMS_CLI_CLIENT_SECRET` environment variables and fail if either is missing. Use the same values you configured on the backend, or those of a machine client created in the CMS UI (see "Content Definitions CLI client" in the backend README). Set them in your shell; the `.env` file is not read by these commands.
 
->*Note: When running the commands, please update the folder permission if you face with Permission denied issue on folder `[RootPath]/samples/musicfestival-frontend-react/node_modules/.bin/content-definitions`*  
+>*Note: The CLI only accepts the secret as a command-line argument, so it is visible in the process list (e.g. `ps`) while the command runs. Avoid running it on shared machines. The CLI also exits with code 0 when the push/pull itself fails, so check its output.*
+
+To use more options of the SDK, please click [here](https://www.npmjs.com/package/@episerver/content-definitions).  
 
 After updating contentTypes, we need to  
 1. Wait until the contentTypes would be synced into Content Graph (By checking schema at the [address](http://localhost:8082/EPiServer/ContentGraph/GraphiQL)).  

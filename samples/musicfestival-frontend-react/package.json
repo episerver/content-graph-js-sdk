@@ -38,8 +38,8 @@
     "eject": "react-scripts eject",
     "generate": "graphql-codegen",
     "generate:local": "cross-env DOTENV_CONFIG_PATH=./.env yarn generate -r dotenv/config",
-    "content-definitions:push": "content-definitions push manifest.json -s http://localhost:8082 --authority http://localhost:8082 --client-id cli --client-secret cli --allowed-upgrades major",
-    "content-definitions:pull": "content-definitions pull manifest.json -s http://localhost:8082 --authority http://localhost:8082 --client-id cli --client-secret cli"
+    "content-definitions:push": "node scripts/content-definitions.js push manifest.json -s http://localhost:8082 --authority http://localhost:8082 --allowed-upgrades major",
+    "content-definitions:pull": "node scripts/content-definitions.js pull manifest.json -s http://localhost:8082 --authority http://localhost:8082"
   },
   "eslintConfig": {
     "extends": [

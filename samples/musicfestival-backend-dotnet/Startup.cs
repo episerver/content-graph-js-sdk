@@ -91,12 +91,19 @@ public class Startup
                     },
                 });
 
-                options.Applications.Add(new OpenIDConnectApplication
+                // Machine client for the frontend's content-definitions CLI scripts.
+                // Only registered when both values are configured (e.g. env vars) - never hard-code them.
+                var cliClientId = _configuration["CMS_CLI_CLIENT_ID"];
+                var cliClientSecret = _configuration["CMS_CLI_CLIENT_SECRET"];
+                if (!string.IsNullOrWhiteSpace(cliClientId) && !string.IsNullOrWhiteSpace(cliClientSecret))
                 {
-                    ClientId = "cli",
-                    ClientSecret = "cli",
-                    Scopes = { ContentDefinitionsApiOptionsDefaults.Scope },
-                });
+                    options.Applications.Add(new OpenIDConnectApplication
+                    {
+                        ClientId = cliClientId,
+                        ClientSecret = cliClientSecret,
+                        Scopes = { ContentDefinitionsApiOptionsDefaults.Scope },
+                    });
+                }
             });
 
         services.AddOpenIDConnectUI();

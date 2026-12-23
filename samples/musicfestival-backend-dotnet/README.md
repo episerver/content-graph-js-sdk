@@ -35,6 +35,18 @@ This project uses:
     
 5. Afterwards, please follow the README for react-script frontend site to set it up. You can also run the Next.js version of the Music Festival frontend site.  
 
+## Content Definitions CLI client
+
+The frontend's `content-definitions:*` scripts need an OIDC machine client with access to the Content Definitions API. `Startup.cs` registers one only when both `CMS_CLI_CLIENT_ID` and `CMS_CLI_CLIENT_SECRET` are configured. Registered clients are stored in the database, so unsetting the variables or changing the client ID does not remove the old client; delete it in the CMS UI (OpenID Connect settings).
+
+Older versions of this sample registered a `cli` client with the secret `cli`. Upgrading does not remove it, so `cli`/`cli` keeps working. For every database used with an older version, including hosted ones, start this version first, then delete the `cli` client in the CMS UI (OpenID Connect settings). Do this before any non-local deployment is publicly reachable. Running `setup.sh` only resets blobs and does not remove this client.
+
+Set `CMS_CLI_CLIENT_ID` and `CMS_CLI_CLIENT_SECRET` as environment variables before starting the site (pick your own client ID and a strong secret). Use the same values for the frontend scripts (see the frontend README).
+
+Alternatively, create the client in the CMS UI: log in as an administrator, open the OpenID Connect settings, and add a machine client (client credentials) with the `epi_content_definitions` scope.
+
+Never commit the secret or put it in `appsettings.json`. Anyone holding it can change or delete content types.
+
 ## DB configurations
 
 ### Database connection string
